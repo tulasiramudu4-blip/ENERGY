@@ -1,0 +1,89 @@
+// -----------------------------
+// 1. Page Loaded Message
+// -----------------------------
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("Website Loaded Successfully 🚀");
+});
+
+
+// -----------------------------
+// 2. Mobile Navbar Toggle
+// -----------------------------
+function toggleMenu() {
+  const nav = document.querySelector("nav");
+  nav.classList.toggle("active");
+}
+
+
+// -----------------------------
+// 3. Login Form Validation
+// -----------------------------
+const loginForm = document.querySelector("form");
+
+if (loginForm && window.location.href.includes("login")) {
+  loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = loginForm.querySelector("input[type='email']").value;
+    const password = loginForm.querySelector("input[type='password']").value;
+
+    if (email === "" || password === "") {
+      alert("Please fill all fields!");
+    } else {
+      alert("Login Successful ✅");
+    }
+  });
+}
+
+
+// -----------------------------
+// 4. Signup Form Validation
+// -----------------------------
+if (window.location.href.includes("signup")) {
+  const signupForm = document.querySelector("form");
+
+  signupForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const inputs = signupForm.querySelectorAll("input");
+    const password = inputs[2].value;
+    const confirmPassword = inputs[3].value;
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match ❌");
+    } else {
+      alert("Account Created Successfully 🎉");
+    }
+  });
+}
+
+
+// -----------------------------
+// 5. Search Function (if used)
+// -----------------------------
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+  searchInput.addEventListener("keyup", function() {
+    const filter = searchInput.value.toLowerCase();
+    const cards = document.querySelectorAll(".result-card");
+
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(filter) ? "block" : "none";
+    });
+  });
+}
+
+
+// -----------------------------
+// 6. Logout Button
+// -----------------------------
+const logoutBtn = document.querySelector("button");
+
+if (logoutBtn && window.location.href.includes("profile")) {
+  logoutBtn.addEventListener("click", () => {
+    alert("Logged out successfully 👋");
+    window.location.href = "../index.html";
+  });
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search</title>
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <style>
+    .search-container {
+      width: 80%;
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    .search-container input {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .results {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .result-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 200px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="search-container">
+  <h2>Search Solutions</h2>
+
+  <input type="text" id="searchInput" placeholder="Search for solutions...">
+
+  <div class="results" id="results">
+    <div class="result-card">Solar Home Systems</div>
+    <div class="result-card">Mini-Grids</div>
+    <div class="result-card">Energy Storage</div>
+    <div class="result-card">Wind Energy</div>
+    <div class="result-card">Hydro Power</div>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".result-card");
+
+  searchInput.addEventListener("keyup", function() {
+    let filter = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+      let text = card.textContent.toLowerCase();
+
+      if (text.includes(filter)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
